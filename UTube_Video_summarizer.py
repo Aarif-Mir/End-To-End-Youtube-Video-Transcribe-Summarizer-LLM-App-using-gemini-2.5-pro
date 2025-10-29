@@ -17,7 +17,7 @@ def get_youtube_video_id(youtube_video_url):
     parsed = urlparse(youtube_video_url)
     if "youtube.com" in parsed.netloc:
         return parse_qs(parsed.query)["v"][0]
-    elif "youtu.be" in parsed.netloc:                   # Short YouTube URL
+    elif "youtu.be" in parsed.netloc:               
         return parsed.path.lstrip("/")
     else:
         raise ValueError("Not a valid YouTube URL")
@@ -25,17 +25,6 @@ def get_youtube_video_id(youtube_video_url):
 ## getting the transcript data from yt videos
 def extract_transcript_details(video_url):
     try:
-
-        # old version
-        # video_id=youtube_video_url.split("=")[1]
-        
-        # transcript_text=YouTubeTranscriptApi.get_transcript(video_id)
-
-        # transcript = ""
-        # for i in transcript_text:
-        #     transcript += " " + i["text"]
-
-        # return transcript
         video_ID = get_youtube_video_id(video_url)
         ytt_api = YouTubeTranscriptApi()
         transcript_text = ytt_api.fetch(video_ID)
